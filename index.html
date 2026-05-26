@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一般常識クイズ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="app-title">一般常識クイズ</h1>
+
+        <!-- スタート画面 -->
+        <div id="start-screen" class="screen">
+            <div class="start-card">
+                <p class="start-desc">全5問・4択形式の一般常識クイズです。<br>さっそく挑戦してみましょう！</p>
+                <button id="start-btn" class="btn btn-primary">スタート</button>
+            </div>
+        </div>
+
+        <!-- クイズ画面 -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="progress-wrap">
+                <span id="question-number" class="question-number">問題 1 / 5</span>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p id="question-text" class="question-text"></p>
+                <div id="choices" class="choices"></div>
+                <div id="feedback" class="feedback hidden"></div>
+                <button id="next-btn" class="btn btn-primary hidden">次の問題へ &rarr;</button>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="screen hidden">
+            <div class="result-card">
+                <h2 class="result-title">結果発表</h2>
+                <div id="trophy" class="trophy hidden">🏆</div>
+                <div id="stars" class="stars"></div>
+                <p id="score-text" class="score-text"></p>
+                <p id="score-comment" class="score-comment"></p>
+                <button id="retry-btn" class="btn btn-primary">もう一度挑戦する</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

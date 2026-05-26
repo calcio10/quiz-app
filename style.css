@@ -1,0 +1,247 @@
+/* ===== リセット & ベース ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== コンテナ ===== */
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.app-title {
+    text-align: center;
+    color: #fff;
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 画面切替 ===== */
+.screen { width: 100%; }
+.hidden { display: none !important; }
+
+/* ===== スタート画面 ===== */
+.start-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.start-desc {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+/* ===== プログレスバー ===== */
+.progress-wrap {
+    margin-bottom: 16px;
+}
+
+.question-number {
+    display: block;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+}
+
+.progress-bar {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #fff;
+    height: 100%;
+    border-radius: 8px;
+    width: 20%;
+    transition: width 0.4s ease;
+}
+
+/* ===== 問題カード ===== */
+.question-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.question-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    min-height: 3em;
+}
+
+/* ===== 選択肢 ===== */
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.choice-btn {
+    background: #f5f6fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.97rem;
+    font-family: inherit;
+    color: #333;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.18s, border-color 0.18s, transform 0.1s;
+    line-height: 1.5;
+}
+
+.choice-btn:hover:not(:disabled) {
+    background: #ececf8;
+    border-color: #667eea;
+    transform: translateX(4px);
+}
+
+.choice-btn.correct {
+    background: #e6f9ef;
+    border-color: #27ae60;
+    color: #1a7a42;
+    font-weight: 700;
+}
+
+.choice-btn.incorrect {
+    background: #fdecea;
+    border-color: #e74c3c;
+    color: #b03a2e;
+}
+
+.choice-btn:disabled {
+    cursor: default;
+}
+
+/* ===== フィードバック ===== */
+.feedback {
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.97rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.feedback.correct-fb {
+    background: #e6f9ef;
+    color: #1a7a42;
+    border-left: 4px solid #27ae60;
+}
+
+.feedback.incorrect-fb {
+    background: #fdecea;
+    color: #b03a2e;
+    border-left: 4px solid #e74c3c;
+}
+
+/* ===== ボタン ===== */
+.btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: opacity 0.18s, transform 0.1s;
+    letter-spacing: 0.04em;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    width: 100%;
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+/* ===== 結果画面 ===== */
+.result-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.result-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 24px;
+}
+
+/* トロフィー */
+.trophy {
+    font-size: 5rem;
+    margin-bottom: 12px;
+    animation: bounce 0.6s ease infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+}
+
+/* 星 */
+.stars {
+    font-size: 2.4rem;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    min-height: 3rem;
+    color: #f5c400;
+}
+
+.score-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.score-comment {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+    .app-title     { font-size: 1.4rem; }
+    .question-card { padding: 28px 20px; }
+    .start-card    { padding: 36px 24px; }
+    .result-card   { padding: 36px 24px; }
+    .question-text { font-size: 1rem; }
+}
